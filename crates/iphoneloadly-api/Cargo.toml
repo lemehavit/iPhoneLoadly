@@ -1,6 +1,6 @@
 [package]
 name = "iphoneloadly-api"
-version = "0.3.0-alpha.6"
+version = "0.3.0-alpha.7"
 edition = "2024"
 publish = false
 
@@ -13,7 +13,7 @@ idevice = { version = "=0.1.65", features = ["tcp", "usbmuxd", "remote_pairing",
 # Pin the fork commit: production fixes from B115 (-80045 auth backport, split
 # trust, signing diagnostics, App ID name sanitizing) plus tvOS device
 # registration and provisioning profiles (branch appletv-support).
-isideload = { version = "0.3.17", git = "https://github.com/lemehavit/isideload", package = "isideload", rev = "30228c488c6db2fe12e7db7964684976198f325b", features = ["fs-storage"] }
+isideload = { version = "0.3.17", git = "https://github.com/lemehavit/isideload", package = "isideload", rev = "f17d8ee3da15a07e741a27fea5877ab4c16a2450", features = ["fs-storage"] }
 if-addrs = "0.15.0"
 mdns-sd = "0.20.3"
 plist = "1.10.0"
