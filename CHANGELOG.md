@@ -5,6 +5,18 @@ Semantic Versioning while remaining experimental alpha software.
 
 ## [Unreleased]
 
+## [0.3.0-alpha.8] - 2026-12-23
+
+### Fixed
+
+- The v0.3.0-alpha.7 binary was built on GitHub's new ubuntu-latest
+  (Ubuntu 26.04) runner and stopped with SIGILL (illegal instruction) on
+  hosts whose CPU lacks newer instruction sets, such as a QEMU/Proxmox VM
+  with the default CPU model. Release and CI builds are pinned to
+  ubuntu-24.04 and Rust 1.99.1, which built every earlier release, and
+  the release job now starts the binary under QEMU with a CPU without AVX
+  before publishing. Contains the alpha.7 Apple sign-in fix.
+
 ## [0.3.0-alpha.7] - 2026-12-23
 
 ### Fixed

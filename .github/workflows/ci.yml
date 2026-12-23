@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   rust:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Install Linux build dependencies
@@ -20,7 +20,7 @@ jobs:
           sudo apt-get install --yes --no-install-recommends \
             pkg-config \
             libdbus-1-dev
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@1.99.1
         with:
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@v2
@@ -28,6 +28,16 @@ jobs:
       - run: cargo clippy --workspace --all-targets --all-features -- -D warnings
       - run: cargo test --workspace
       - run: cargo build --workspace --release
+      - name: Check the binary runs on a CPU without AVX
+        run: |
+          sudo apt-get install --yes --no-install-recommends qemu-user
+          set +e
+          env -i HOME="$RUNNER_TEMP" PATH=/usr/bin timeout 10 \
+            qemu-x86_64 -cpu Nehalem target/release/iphoneloadly-api
+          rc=$?
+          set -e
+          echo "exit code under qemu Nehalem: $rc"
+          test "$rc" = 124 || test "$rc" = 101
       - run: find deploy/host deploy/release scripts -type f -name '*.sh' -exec bash -n {} +
       - run: bash deploy/release/build-release.sh
       - run: bash deploy/release/verify-release-package.sh
