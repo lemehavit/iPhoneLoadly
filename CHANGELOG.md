@@ -5,6 +5,17 @@ Semantic Versioning while remaining experimental alpha software.
 
 ## [Unreleased]
 
+## [0.3.0-alpha.7] - 2026-12-23
+
+### Fixed
+
+- Apple sign-in failed with HTTP 503 at the first GrandSlam step, and refreshes
+  of already installed apps stopped with "Apple developer team information
+  could not be prepared". Apple rejects the outdated macOS client info that
+  public anisette servers report. isideload now sends a current Mac AuthKit
+  identity (the same as upstream isideload and iloader) instead of the
+  anisette server's value.
+
 ## [0.3.0-alpha.6] - 2026-10-26
 
 ### Fixed
